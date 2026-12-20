@@ -15,11 +15,11 @@ import json
 from datetime import datetime
 import os
 
+# set your own key as an environment variable, e.g. COHERE_API_KEY=xxxxxxxxxxxxxxxx
 COHERE_API_KEY = os.getenv("COHERE_API_KEY")
-print("Cohere API Key", COHERE_API_KEY)
 
 # Initialize Cohere client
-co = cohere.Client("oddRPfeNXM0Rq3ohAjRKlMcLWFuUdBXCvZzVOosA")
+co = cohere.Client(COHERE_API_KEY) if COHERE_API_KEY else None
 # Custom styling defined in the Builder
 Builder.load_string('''
 <StyledButton>:
